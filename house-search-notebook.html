@@ -866,6 +866,7 @@ function calcMortgage() {
   const mr = ann/100/12, n = years*12;
   const monthly = type==='interest' ? loan*mr : (mr===0 ? loan/n : loan*(mr*Math.pow(1+mr,n))/(Math.pow(1+mr,n)-1));
   const total = monthly*n, interest = total-loan, ltv=(loan/price*100).toFixed(1);
+  const stampDuty = (price > 300000) ? (price - 300000)*0.05 : 0;
   const fmt = (v,d=0) => v.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
   res.innerHTML = `<div class="mortgage-result">
     <div class="sub">Estimated monthly payment</div>
@@ -878,6 +879,7 @@ function calcMortgage() {
       <div class="mort-item"><div class="val">£${fmt(interest)}</div><div class="lbl">Total interest</div></div>
       <div class="mort-item"><div class="val">£${fmt(total)}</div><div class="lbl">Total repaid</div></div>
       <div class="mort-item"><div class="val">${n} mths</div><div class="lbl">No. of payments</div></div>
+      <div class="mort-item"><div class="val">£${fmt(stampDuty)}</div><div class="lbl">Stamp duty</div></div>
     </div>
   </div>`;
 }
@@ -900,6 +902,13 @@ const CHECKLIST_DATA = [
     {id:'cl11', text:'Ask what fixtures & fittings are included',                     note:''},
     {id:'cl12', text:'Offer accepted — get it in writing',                            note:'Not legally binding until exchange of contracts'},
   ]},
+  { group:'Get Quotes', tasks:[
+    {id:'cl41', text:'Get quotes from at least 3 conveyancing solicitors',             note:'Compare total fees, disbursements, and reviews'},
+    {id:'cl23', text:'Choose survey type',                                           note:'RICS Level 1 (basic), Level 2 (homebuyer), Level 3 (full structural)'},
+    {id:'cl24', text:'Get at least 3 quotes for survey',                             note:''},
+    {id:'cl43', text:'Decide whether to use a mortgage broker or go direct to a lender', note:'Consider whether broker advice and access to multiple lenders is useful'},
+    {id:'cl44', text:'Compare mortgage deals and get quotes',                         note:'Compare rates, fees, terms, and any early repayment charges'},
+  ]},
   { group:'Conveyancing & Legal', tasks:[
     {id:'cl13', text:'Instruct a solicitor / conveyancer',                            note:'Get at least 3 quotes; check reviews'},
     {id:'cl14', text:'Complete identity checks & money laundering forms',             note:''},
@@ -913,8 +922,6 @@ const CHECKLIST_DATA = [
     {id:'cl22', text:'Complete — collect keys!',                                     note:'Pay remaining balance via solicitor'},
   ]},
   { group:'Survey', tasks:[
-    {id:'cl23', text:'Choose survey type',                                           note:'RICS Level 1 (basic), Level 2 (homebuyer), Level 3 (full structural)'},
-    {id:'cl24', text:'Get at least 3 quotes for survey',                             note:''},
     {id:'cl25', text:'Instruct surveyor',                                            note:''},
     {id:'cl26', text:'Receive survey report',                                        note:''},
     {id:'cl27', text:'Review survey — consider renegotiating or requesting works',   note:''},

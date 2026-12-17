@@ -28,7 +28,7 @@ That's it. No installation, no dependencies, no setup.
 | 5 | **Rate Houses** | Add houses, score each criterion 1–5 stars, add per-criterion notes |
 | 6 | **Comparison** | Bar charts and score table comparing all houses by weighted score |
 | 7 | **Mortgage Calculator** | Calculate monthly repayments for any price, deposit, rate, and term |
-| 8 | **Purchase Checklist** | 40 tasks across 6 stages tracking your purchase from offer to move-in |
+| 8 | **Purchase Checklist** | 44 tasks across 7 stages tracking your purchase from offer to move-in |
 
 ### ⚖️ Decision matrix scoring
 
@@ -108,14 +108,15 @@ Supports both **repayment** (capital + interest) and **interest-only** mortgages
 
 ### Purchase Checklist (Section 8)
 
-40 pre-defined tasks across six stages with a progress bar:
+44 pre-defined tasks across seven stages with a progress bar:
 
 1. Before making an offer
 2. Making an offer
-3. Conveyancing & legal
-4. Survey
-5. Mortgage
-6. Insurance & moving
+3. Get quotes for conveyancing, surveys, and mortgage deals
+4. Conveyancing & legal
+5. Survey
+6. Mortgage
+7. Insurance & moving
 
 ---
 
